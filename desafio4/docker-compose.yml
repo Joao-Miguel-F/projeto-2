@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # Microsserviço A: Fornece a lista de usuários
+  service_a:
+    build:
+      context: ./service_a
+      dockerfile: Dockerfile
+    container_name: service_a
+    ports:
+      - "5001:5001"
+    networks:
+      - desafio4_network
+
+  # Microsserviço B: Consome a lista de usuários do Service A
+  service_b:
+    build:
+      context: ./service_b
+      dockerfile: Dockerfile
+    container_name: service_b
+    ports:
+      - "5002:5002"
+    environment:
+      # O nome do host é o nome do container do Service A na rede
+      - SERVICE_A_HOST=service_a
+      - SERVICE_A_PORT=5001
+    depends_on:
+      - service_a
+    networks:
+      - desafio4_network
+
+networks:
+  desafio4_network:
+    driver: bridge

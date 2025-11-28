@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # 1. Microsserviço de Usuários
+  service_user:
+    build:
+      context: ./service_user
+      dockerfile: Dockerfile
+    container_name: service_user
+    networks:
+      - desafio5_network
+
+  # 2. Microsserviço de Pedidos
+  service_order:
+    build:
+      context: ./service_order
+      dockerfile: Dockerfile
+    container_name: service_order
+    networks:
+      - desafio5_network
+
+  # 3. API Gateway (Nginx)
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: gateway
+    ports:
+      - "8080:80" # Expõe a porta 8080 do host para a porta 80 do Nginx
+    depends_on:
+      - service_user
+      - service_order
+    networks:
+      - desafio5_network
+
+networks:
+  desafio5_network:
+    driver: bridge

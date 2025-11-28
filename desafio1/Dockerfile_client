@@ -1,0 +1,13 @@
+# Dockerfile para o Cliente de Requisição (Service B)
+FROM alpine/curl:latest
+
+WORKDIR /app
+
+# Copia o script de requisição
+COPY requester.sh .
+
+# Torna o script executável
+RUN chmod +x requester.sh
+
+# Comando para rodar o script
+CMD ["./requester.sh"]
